@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS sgm_log CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE sgm_log;
+
+CREATE TABLE IF NOT EXISTS operation_log (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  service_name VARCHAR(255) NOT NULL,
+  operation VARCHAR(255) NOT NULL,
+  request_path VARCHAR(255) NOT NULL,
+  method VARCHAR(32) NOT NULL,
+  create_time DATETIME NOT NULL,
+  PRIMARY KEY (id)
+);

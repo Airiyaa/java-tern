@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: grade-service
+  config:
+    import: optional:nacos:grade-service.yml
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+        username: nacos
+        password: nacos
+      config:
+        server-addr: localhost:8848
+        namespace: public
+        group: DEFAULT_GROUP
+        username: nacos
+        password: nacos
+        file-extension: yml
+  datasource:
+    url: jdbc:mysql://localhost:3306/sgm_grade?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+server:
+  port: 8083
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+
+jwt:
+  secret: HCG1o3DJWQ7q2ZpSg8fmbRtYxL0v9kNe  # 与user-service保持一致
+  expiration-seconds: 86400
+
+# 其他微服务地址
+services:
+  course-service: http://localhost:8081
+  enrollment-service: http://localhost:8082

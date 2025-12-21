@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS sgm_notification CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE sgm_notification;
+
+CREATE TABLE IF NOT EXISTS notification (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  content VARCHAR(1000) NOT NULL,
+  type VARCHAR(32) NOT NULL,
+  read_flag TINYINT NOT NULL DEFAULT 0,
+  create_time DATETIME NOT NULL,
+  PRIMARY KEY (id)
+);
